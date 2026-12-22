@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:17
+    container_name: unigrade-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: unigrade
+    ports:
+      - "5432:5432"
+    volumes:
+      - unigrade_pgdata:/var/lib/postgresql/data
+
+volumes:
+  unigrade_pgdata:
